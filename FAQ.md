@@ -1,4 +1,4 @@
-# Smokeping usual faults:
+# [Smokeping](http://oss.oetiker.ch/smokeping/) usual faults
 ## Graphs are empty!
 
 These have two root causes:
@@ -13,17 +13,18 @@ Like this:
 smokeping --debug
 ```
 
-2) Data is hitting the RRD's as confirmed by `--debug`. However, you still get an empty graph from the browser.
+2) Data is hitting the RRD's as confirmed by `--debug` & empty graph from the browser.
 
-You see: the user smokeping is running as, is writing the data - that's often root or smokeping.
+You see: the user smokeping is running (= is writing the data) as user _root_ or _smokeping_.
 However, the thing that's creating the graphs has to read the data - and that's whatever process your web-server is running as.
-That's often apache or www, httpd or www-data.
+That's often _apache_ or _www_, _httpd_ or _www-data_.
 
 [It depends on the apache [or how your distro sets it] configuration - or whatever other web-server you're using.]
 
 So, make sure that both the user smokeping is running as, as well as the user the web-server is running as, both have rights to the RRD's. 
+
 [If you aren't sure what apache is running at, have a look at the apache config files.
-For example Ubuntu 12.04 has the user in /etc/apache2/envvars - and the user is www-data.]
+For example Ubuntu 12.04 has the user in _/etc/apache2/envvars_ - and the user is _www-data_.]
 
 So, to spoon-feed you - you'll need to chown the files to something like:
 
@@ -31,11 +32,12 @@ So, to spoon-feed you - you'll need to chown the files to something like:
 chown smokeping:www-data some-rrd-files*.rrd
 ```
 
-## Master-slave setups:
+## Master-slave setups
 
 1) **Why is the master polling a target I only want the slave to poll?**
 
-[Because you told it to? Or rather, because you didn't tell it not to! See: nomasterpoll in the docs, here: [http://oss.oetiker.ch/smokeping/doc/smokeping_config.en.html](http://oss.oetiker.ch/smokeping/doc/smokeping_config.en.html) ]
+[Because you told it to? Or rather, because you didn't tell it not to! See: _nomasterpoll_ in the docs, 
+[here: http://oss.oetiker.ch/smokeping/doc/smokeping_config.en.html](http://oss.oetiker.ch/smokeping/doc/smokeping_config.en.html) ]
 
 2) **Why are my graphs empty [for the slaves?]**
 
