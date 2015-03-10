@@ -3,28 +3,43 @@
 
 These have two root causes:
 
-1) Data not reaching the RRD [round robin databases] 
+1) Data not reaching the RRD [round robin databases]
+
 Run smokeping in debug mode and watch what it says - you'll probably find some good reasons stuff isn't working and be able to fix it yourself.
-Like this: smokeping --debug
 
-2) Data is hitting the RRD's as confirmed by --debug. However, you still get an empty graph from the browser.
+Like this:
 
-You see: the user smokeping is running as, is writing the data - that's often root or smokeping. However, the thing that's creating the graphs has to read the data - and that's whatever process your web-server is running as. That's often apache or www, httpd or www-data.
+```bash
+smokeping --debug
+```
+
+2) Data is hitting the RRD's as confirmed by `--debug`. However, you still get an empty graph from the browser.
+
+You see: the user smokeping is running as, is writing the data - that's often root or smokeping.
+However, the thing that's creating the graphs has to read the data - and that's whatever process your web-server is running as.
+That's often apache or www, httpd or www-data.
 
 [It depends on the apache [or how your distro sets it] configuration - or whatever other web-server you're using.]
 
 So, make sure that both the user smokeping is running as, as well as the user the web-server is running as, both have rights to the RRD's. 
-[If you aren't sure what apache is running at, have a look at the apache config files. For example Ubuntu 12.04 has the user in /etc/apache2/envvars - and the user is www-data.]
+[If you aren't sure what apache is running at, have a look at the apache config files.
+For example Ubuntu 12.04 has the user in /etc/apache2/envvars - and the user is www-data.]
 
-So, to spoon-feed you - you'll need to chown the files to something like: chown smokeping:www-data some-rrd-files*.rrd
+So, to spoon-feed you - you'll need to chown the files to something like:
+
+```bash
+chown smokeping:www-data some-rrd-files*.rrd
+```
 
 ## Master-slave setups:
 
 1) **Why is the master polling a target I only want the slave to poll?**
 
-[Because you told it to? Or rather, because you didn't tell it not to! See: nomasterpoll in the docs, here: http://oss.oetiker.ch/smokeping/doc/smokeping_config.en.html ]
+[Because you told it to? Or rather, because you didn't tell it not to! See: nomasterpoll in the docs, here: [http://oss.oetiker.ch/smokeping/doc/smokeping_config.en.html](http://oss.oetiker.ch/smokeping/doc/smokeping_config.en.html) ]
 
-2) **Why are my graphs empty [for the slaves?]** [See 1 & 2 above if you didn't read them already...]
+2) **Why are my graphs empty [for the slaves?]**
+
+[See 1 & 2 above if you didn't read them already...]
 
 A master-slave has one additional wrinkle, though the principles are the same.
 
@@ -38,10 +53,11 @@ So you either have to simply handle that, or tweak things so the new RRD's get c
 
 Checking that data is being written properly follows these steps.
 
--check what the master is writing with --debug. [Master RRD data in]
--The slaves will log problems writing in the web-server logs. [Slave RRD data in]
+* check what the master is writing with `--debug`. [Master RRD data in]
+* the slaves will log problems writing in the web-server logs. [Slave RRD data in]
 
-And the output of graphs will likely show the problem, also in the web-server logs. [Master and slave RRD data out]
+And the output of graphs will likely show the problem, also in the web-server logs.
+[Master and slave RRD data out]
 
-[Though if you fix the writing problem you're probably not going to have a problem reading them. A clear sign of a slave write problem is
-if the master plots graph fine, but the slaves don't.]
+[Though if you fix the writing problem you're probably not going to have a problem reading them.
+A clear sign of a slave write problem is if the master plots graph fine, but the slaves don't.]
