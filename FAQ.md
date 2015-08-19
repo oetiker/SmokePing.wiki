@@ -1,4 +1,4 @@
-# [Smokeping](http://oss.oetiker.ch/smokeping/) usual faults
+# [Smokeping](http://oss.oetiker.ch/smokeping/) common faults
 ## Graphs are empty!
 
 These have two root causes:
@@ -30,6 +30,11 @@ So, to spoon-feed you - you'll need to chown the files to something like:
 
 ```bash
 chown smokeping:www-data some-rrd-files*.rrd
+```
+
+Or to do many files at once from the parent directory:
+```bash
+find . -type f -name '*.rrd' | xargs chown smokeping:www-data
 ```
 
 ## Master-slave setups
