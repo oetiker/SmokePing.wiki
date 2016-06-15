@@ -21,6 +21,12 @@ That's often _apache_ or _www_, _httpd_ or _www-data_.
 
 [It depends on the apache [or how your distro sets it] configuration - or whatever other web-server you're using.]
 
+For apache you could try:
+```bash
+apachectl -V | grep SERVER_CONFIG
+apachectl -t -D DUMP_RUN_CFG | grep -E 'Root|User|Group'
+```
+
 So, make sure that both the user smokeping is running as, as well as the user the web-server is running as, both have rights to the RRD's. 
 
 [If you aren't sure what apache is running at, have a look at the apache config files.
