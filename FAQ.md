@@ -5,11 +5,12 @@ These have two root causes:
 
 1) Data not reaching the RRD [round robin databases]
 
-Run smokeping in debug mode and watch what it says - you'll probably find some good reasons stuff isn't working and be able to fix it yourself.
+Run smokeping in debug mode and watch what it says - you'll probably find some good reasons stuff isn't working and be able to fix it yourself. Have smokeping report on your config with the --check option.
 
 Like this:
 
 ```bash
+smokeping --check
 smokeping --debug
 ```
 
