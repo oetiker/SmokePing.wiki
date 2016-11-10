@@ -44,6 +44,9 @@ Or to do many files at once from the parent directory:
 find . -type f -name '*.rrd' | xargs chown smokeping:www-data
 ```
 
+
+There is also a third possibility, although it’s not a root cause:
+
 3) New targets are getting blank graphs but old targets are being updated
 
 If it’s just a new target that is showing blank graphs, make sure to restart the smokeping process or tell smokeping to reload its configuration.
