@@ -82,3 +82,21 @@ And the output of graphs will likely show the problem, also in the web-server lo
 
 [Though if you fix the writing problem you're probably not going to have a problem reading them.
 A clear sign of a slave write problem is if the master plots graph fine, but the slaves don't.]
+
+## Probes
+### OpenSSHJunOSPing
+
+1) Your probe does not connect to the device and you find the following error in your syslog
+
+`Jul 20 09:55:34 monitor smokeping[24588]: OpenSSHJunOSPing connecting <ip>: ctl_dir /var/lib/smokeping/.libnet-openssh-perl/ is not secure`
+
+**Reason**: [Issue #92](https://github.com/oetiker/SmokePing/issues/92)
+
+**Solution**: 
+Edit /usr/share/perl5/Smokeping/probes/OpenSSHJunOSPing.pm and add the ctl_dir parameter in line 104 below timeout => 60.
+The value of ctl_dir must be a path and you can use one of the following options:
+* /tmp/.libnet-openssh-perl
+* /var/tmp/smokeping/.libnet-openssh-perl - you need to create /var/tmp/smokeping first (please keep in mind that RHEL based systems clear not accessed files in /var/tmp/ every 30 days)
+* you could also throw it in a smokeping folder in /opt or /home
+
+Make sure only smokeping and root have write access to the directory (and all parents) where .libnet-openssh-perl will be stored.
