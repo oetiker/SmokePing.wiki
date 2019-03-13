@@ -1,4 +1,4 @@
-`In the spirit of more spoon feeding -` 
+TLDR; Try this one liner, replacing the path to your Smokeping config file as appropriate - `getfacl $(grep -E 'imgcache|datadir|piddir' /usr/local/etc/smokeping/config | awk -F'=' '{print }')`
 ### How do I check my smokeping/web server ACLs?
 
 Try adding the path to your smokeping config in this shell script to review ACL/permissions - [smokeperms.sh](https://gist.github.com/Strykar/0d6666520a481d777c7fc0969841c86c)
@@ -25,3 +25,4 @@ user::rwx
 group::r-x
 other::r-x
 ```
+Note how `/usr/local/www/nginx/smokeping/cache` and `/usr/local/www/nginx/smokeping/data` have the owner as `smokeping` but the group as `www`, this is key to letting both Smokeping and your webserver write to the RRDs. Happy graphing!
