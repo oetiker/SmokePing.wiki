@@ -57,7 +57,7 @@ If it’s just a new target that is showing blank graphs, make sure to restart t
 
 4) **How do I check my smokeping/web server ACLs?**
 
-Try adding the path to your smokeping config in this shell script to review ACL/permissions - [smokeperms.sh](https://gist.github.com/Strykar/0d6666520a481d777c7fc0969841chttps://gist.github.com/Strykar/0d6666520a481d777c7fc0969841c86c86c)
+Try adding the path to your smokeping config in this shell script to review ACL/permissions - [smokeperms.sh](https://gist.github.com/Strykar/0d6666520a481d777c7fc0969841c86c)
 
 This is what correct ACLs on a FreeBSD system look like assuming smokeping runs as user `smokeping` and my webserver runs as user `www`:
 ```
