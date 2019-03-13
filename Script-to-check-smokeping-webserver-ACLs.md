@@ -3,7 +3,7 @@ TLDR; Try this one liner, replacing the path to your Smokeping config file as ap
 
 Try adding the path to your smokeping config in this shell script to review ACL/permissions - [smokeperms.sh](https://gist.github.com/Strykar/0d6666520a481d777c7fc0969841c86c)
 
-This is what correct ACLs on a FreeBSD system look like assuming smokeping runs as user `smokeping` and my webserver runs as user `www`:
+This is what correct ACLs on a FreeBSD system look like assuming smokeping runs as user `smokeping` and the webserver runs as user `www`:
 ```
 $ ./smokeperms.sh
 # file: /usr/local/www/nginx/smokeping/cache
