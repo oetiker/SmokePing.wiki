@@ -25,4 +25,4 @@ user::rwx
 group::r-x
 other::r-x
 ```
-Note how `/usr/local/www/nginx/smokeping/cache` and `/usr/local/www/nginx/smokeping/data` have the owner set to user `smokeping` but the group is `www` -- this is key to letting both Smokeping and your webserver write to the RRDs. Happy graphing!
+Note how `/usr/local/www/nginx/smokeping/cache` and `/usr/local/www/nginx/smokeping/data` have the owner set to user `smokeping` but the group is `www` -- this is key to letting both Smokeping and your webserver write to the RRDs/Directory. Happy graphing!
