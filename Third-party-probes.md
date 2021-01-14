@@ -6,3 +6,4 @@
 5. [bme280-smokeping](https://github.com/jotido/bme280-smokeping) - Probe to graph Bosch's [BME280](https://www.adafruit.com/product/2652) temperature data.
 6. [smokeping-mysql-latency](https://github.com/alecs/smokeping-plugins) - Integrates MySQL latency into smokeping.
 7. [smokeping-pgsql-latency](https://github.com/Strykar/smokeping-plugins) - Integrates PGSQL latency into smokeping.
+8. [deajan/traceroute_history](https://github.com/deajan/traceroute_history) -  Integrate traceroute with smokeping.
