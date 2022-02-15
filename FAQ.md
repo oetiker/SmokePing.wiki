@@ -1,4 +1,19 @@
 # [Smokeping](http://oss.oetiker.ch/smokeping/) common faults
+## Compiling from source failing - Module 'Net::SSLeay' is not installed
+
+This usually means that you are missing one or more packages needed to successfully compile.
+
+```
+! Configure failed for Net-SSLeay-1.92. See /usr/local/src/smokeping-2.8.2/thirdparty/work/xxxxx.xxxx/build.log for details.
+! Installing the dependencies failed: Module 'Net::SSLeay' is not installed
+! Bailing out the installation for IO-Socket-SSL-2.074.
+```
+
+* **Ubuntu 20.04.x**
+  *  In addition to _gcc make rrdtool librrds-perl_, install the following packages: **libssl-dev zlib1g-dev**
+
+
+***
 ## Graphs are empty!
 
 These have two root causes:
