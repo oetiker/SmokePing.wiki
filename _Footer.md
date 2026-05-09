@@ -1,3 +1,3 @@
-<img align="left" width="128" height="75" src="https://www.oetiker.ch/assets/OssProject/Logo/_resampled/CroppedFocusedImageWzUxMiwzMDAsInkiLDEwNl0/logo-smokeping.png">
+<img align="left" width="128" height="75" src="https://oss.oetiker.ch/smokeping/inc/smokeping-logo.png">
  
-<img align="right" width="128" height="75" src="https://www.oetiker.ch/assets/OssProject/Logo/_resampled/CroppedFocusedImageWzUxMiwzMDAsInkiLDEwNl0/logo-rrdttool.png">
+<img align="right" width="128" height="75" src="https://oss.oetiker.ch/rrdtool/inc/rrdtool-3dlogo.png">
